@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fornecedores</title>
+</head>
+<body>
+
+<h1>Cadastro de Fornecedor</h1>
+
+<form id="form">
+  <input placeholder="Nome" id="nome_empresa"><br>
+  <input placeholder="CNPJ" id="cnpj"><br>
+  <input placeholder="Endereço" id="endereco"><br>
+  <input placeholder="Telefone" id="telefone"><br>
+  <input placeholder="Email" id="email"><br>
+  <input placeholder="Contato" id="contato_principal"><br>
+  <button>Cadastrar</button>
+</form>
+
+<h2>Lista</h2>
+<ul id="lista"></ul>
+
+<script>
+const API = "http://localhost:3000";
+
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const body = {
+    nome_empresa: nome_empresa.value,
+    cnpj: cnpj.value,
+    endereco: endereco.value,
+    telefone: telefone.value,
+    email: email.value,
+    contato_principal: contato_principal.value
+  };
+
+  const res = await fetch(API + "/fornecedores", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  });
+
+  alert("Cadastrado!");
+  carregar();
+};
+
+async function carregar(){
+  const res = await fetch(API + "/fornecedores");
+  const data = await res.json();
+
+  lista.innerHTML = "";
+  data.forEach(f => {
+    lista.innerHTML += `<li>${f.nome_empresa}</li>`;
+  });
+}
+
+carregar();
+</script>
+
+</body>
+</html>

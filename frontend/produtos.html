@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Produtos</title>
+</head>
+<body>
+
+<h1>Cadastro de Produto</h1>
+
+<form id="form">
+  <input placeholder="Nome" id="nome"><br>
+  <input placeholder="Código" id="codigo_barras"><br>
+  <input placeholder="Descrição" id="descricao"><br>
+  <input placeholder="Quantidade" id="quantidade_estoque"><br>
+  <input placeholder="Categoria" id="categoria"><br>
+  <button>Cadastrar</button>
+</form>
+
+<h2>Lista</h2>
+<ul id="lista"></ul>
+
+<script>
+const API = "http://localhost:3000";
+
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const body = {
+    nome: nome.value,
+    codigo_barras: codigo_barras.value,
+    descricao: descricao.value,
+    quantidade_estoque: quantidade_estoque.value,
+    categoria: categoria.value
+  };
+
+  await fetch(API + "/produtos", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  });
+
+  alert("Produto cadastrado!");
+  carregar();
+};
+
+async function carregar(){
+  const res = await fetch(API + "/produtos");
+  const data = await res.json();
+
+  lista.innerHTML = "";
+  data.forEach(p => {
+    lista.innerHTML += `<li>${p.nome}</li>`;
+  });
+}
+
+carregar();
+</script>
+
+</body>
+</html>

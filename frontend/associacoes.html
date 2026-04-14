@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Associações</title>
+</head>
+<body>
+
+<h1>Associar Produto e Fornecedor</h1>
+
+<select id="produto"></select><br>
+<select id="fornecedor"></select><br>
+<button onclick="associar()">Associar</button>
+
+<h2>Lista</h2>
+<ul id="lista"></ul>
+
+<script>
+const API = "http://localhost:3000";
+
+async function carregar(){
+  const produtos = await fetch(API + "/produtos").then(r=>r.json());
+  const fornecedores = await fetch(API + "/fornecedores").then(r=>r.json());
+
+  produto.innerHTML = "";
+  fornecedor.innerHTML = "";
+
+  produtos.forEach(p => {
+    produto.innerHTML += `<option value="${p.id}">${p.nome}</option>`;
+  });
+
+  fornecedores.forEach(f => {
+    fornecedor.innerHTML += `<option value="${f.id}">${f.nome_empresa}</option>`;
+  });
+
+  const assoc = await fetch(API + "/associacoes").then(r=>r.json());
+
+  lista.innerHTML = "";
+  assoc.forEach(a => {
+    lista.innerHTML += `<li>${a.produto_nome} - ${a.fornecedor_nome}</li>`;
+  });
+}
+
+async function associar(){
+  await fetch(API + "/associacoes", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      produto_id: produto.value,
+      fornecedor_id: fornecedor.value
+    })
+  });
+
+  alert("Associado!");
+  carregar();
+}
+
+carregar();
+</script>
+
+</body>
+</html>
